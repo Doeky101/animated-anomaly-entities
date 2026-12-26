@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AnimatedEntities.Title>Animated Anomaly Entities</AnimatedEntities.Title>
+  <AnimatedEntities.All>Tick all</AnimatedEntities.All>
+  <AnimatedEntities.None>Tick none</AnimatedEntities.None>
+  <AnimatedEntities.Reset>Reset all</AnimatedEntities.Reset>
+
+  <AnimatedEntities.Shown>New look for</AnimatedEntities.Shown>
+  <AnimatedEntities.Shown.Tip>Ticked: drawn with this mod's animated model. Not ticked: IsoRim's own model.\n\nHold the mouse button down and move over several boxes to change them in one go.</AnimatedEntities.Shown.Tip>
+  <AnimatedEntities.Size>Size</AnimatedEntities.Size>
+  <AnimatedEntities.Size.Tip>How large it is drawn. It changes nothing about how it fights.</AnimatedEntities.Size.Tip>
+  <AnimatedEntities.Detail>Detail distance</AnimatedEntities.Detail>
+  <AnimatedEntities.Detail.Tip>How far you can zoom out before the light model takes over. Lower is faster.</AnimatedEntities.Detail.Tip>
+
+  <AnimatedEntities.Wounds>Show wounds</AnimatedEntities.Wounds>
+  <AnimatedEntities.Wounds.Tip>Injuries show as raw patches on the part that was hit.</AnimatedEntities.Wounds.Tip>
+  <AnimatedEntities.FarModels>Light models from a distance and in big groups (faster)</AnimatedEntities.FarModels>
+  <AnimatedEntities.FarModels.Tip>Off: always the detailed model, which costs more in big fights.</AnimatedEntities.FarModels.Tip>
+
+  <AnimatedEntities.Floors>Other floors (IsoRimZ)</AnimatedEntities.Floors>
+  <AnimatedEntities.FloorsMissing>Other floors (needs IsoRimZ, which is not running)</AnimatedEntities.FloorsMissing>
+  <AnimatedEntities.FloorCombat>Entities can attack people on other floors</AnimatedEntities.FloorCombat>
+  <AnimatedEntities.FloorCombat.Tip>When nobody is left on their own floor, entities go after people on other floors, by any stairs they can reach. Those with a ranged attack (fingerspike, toughspike, trispike, gorehulk, nociosphere) also shoot up or down at whoever they can see within range. This also counts for entities that keep IsoRim\'s look.</AnimatedEntities.FloorCombat.Tip>
+  <AnimatedEntities.FloorTeleport>The nociosphere can also teleport to other floors</AnimatedEntities.FloorTeleport>
+  <AnimatedEntities.FloorTeleport.Tip>It skips to another floor when nobody is left on its own.</AnimatedEntities.FloorTeleport.Tip>
+  <AnimatedEntities.FloorLeap>Devourers can also leap to other floors</AnimatedEntities.FloorLeap>
+  <AnimatedEntities.FloorLeap.Tip>They leap up or down to swallow somebody, where the way through the air is open. Off by default.</AnimatedEntities.FloorLeap.Tip>
+</LanguageData>

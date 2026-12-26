@@ -1,0 +1,59 @@
+[h1]Animated Anomaly Entities (IsoRim)[/h1]
+[i]Fourteen Anomaly entities, remodelled and animated for IsoRim Waylith's 3D view.[/i]
+
+They scuttle, drag, twitch and stalk. Every entity has its own detailed model, its own way of moving and its own way of killing. Grim, not cute.
+
+[h2]What you get[/h2]
+[list]
+[*][b]Fingerspike, Toughspike, Trispike[/b]: jerky walkers that shoot spikes and grow them back
+[*][b]Gorehulk[/b]: raises its spines and lets them fly
+[*][b]Bulbfreak[/b] and [b]Dreadmeld[/b]: mountains of bodies, hauling themselves along
+[*][b]Sightstealer[/b]: comes out of hiding with a scream
+[*][b]Noctol[/b]: creeps upright, hunts on all fours, eyes shining in the dark
+[*][b]Revenant[/b]: opens its great eye when it hypnotizes someone
+[*][b]Chimera[/b]: stalks low, roars, then charges
+[*][b]Metalhorror[/b]: a wave of wires and blades, with a figure for each of its three stages
+[*][b]Devourer[/b]: swells up with whoever it swallowed, still struggling inside
+[*][b]Nociosphere[/b]: plates that work loose as its activity rises
+[*][b]Fleshmass Nucleus[/b]: beating meat in turning cages of dark metal
+[/list]
+All of them show their wounds and move on holding platforms and when carried.
+
+[h2]Settings[/h2]
+[list]
+[*]Choose which entities get the new look: hold the mouse button and drag over the list to tick several at once
+[*]Size and detail distance for each entity
+[*]Lighter models from a distance and in crowds, to keep big fights smooth
+[/list]
+
+[h2]Fighting between floors (with IsoRimZ)[/h2]
+[list]
+[*]Entities take the stairs after people on other floors
+[*]Entities with a ranged attack can shoot at people on other floors
+[*]The nociosphere can teleport to other floors
+[*]Devourers can leap to other floors (off by default)
+[/list]
+Each of these can be switched off.
+
+[h2]Requirements[/h2]
+[list]
+[*]RimWorld 1.7 and the Anomaly DLC
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715]IsoRim Waylith[/url]
+[/list]
+[b]Recommended:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834]IsoRimZ[/url], for fights between floors.
+
+Load this mod after all of them. It can be added to or removed from a save.
+
+[h2]Made with AI[/h2]
+This mod is almost entirely made by AI: the models, the textures, the animations, the code and the pictures on this page. I'm not a graphics person at all, but this way I can still bring my own vision and ideas to life. If that's not good (enough) for you, just don't use it. No hard feelings!
+
+[h2]Thank you[/h2]
+[list]
+[*][b]Peren (Lin)[/b] for [b]IsoRim Waylith[/b] and [b]IsoRimZ[/b], and for the figure API that makes this mod possible
+[*][b]Connor (kndzio)[/b] for the original [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819266222]IsoRim[/url]
+[*][b]Maru[/b] for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3839520750]M3AT: Maru's 3D Animated Toons[/url], whose animated pawns inspired these monsters
+[/list]
+
+[h2]Licence[/h2]
+MIT: use, change and share it as you like, as long as you keep the licence text with it.

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Animated Anomaly Entities (IsoRim)</name>
+  <author>Duke Peekawat</author>
+  <packageId>DukePeekawat.AnimatedAnomalyEntities</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Peren.IsoRim17</packageId>
+      <displayName>IsoRim Waylith</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3819577715</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Anomaly</packageId>
+      <displayName>Anomaly</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Peren.IsoRim17</li>
+    <li>Peren.IsoRimProjectZ</li>
+    <li>marumirai.M3AT</li>
+  </loadAfter>
+  <description>Fourteen Anomaly entities, remodelled and animated for IsoRim Waylith's 3D view. They scuttle, drag, twitch and stalk: grim, not cute.
+
+Fingerspike, toughspike, trispike, gorehulk, bulbfreak, dreadmeld, sightstealer, noctol, revenant, chimera, metalhorror, devourer, nociosphere and fleshmass nucleus. All of them show their wounds and move on holding platforms and when carried.
+
+Settings:
+- Choose which entities get the new look (hold the mouse button and drag over the list).
+- Size and detail distance for each entity.
+- Lighter models from a distance and in crowds.
+
+With IsoRimZ (recommended), entities take the stairs after people on other floors, those with a ranged attack can shoot at people on other floors, the nociosphere can teleport there, and devourers can leap there (off by default). Each can be switched off.
+
+Requires IsoRim Waylith, Harmony and the Anomaly DLC. Safe to add to or remove from a save.
+
+Made with AI: this mod is almost entirely made by AI: the models, the textures, the animations and the code. I'm not a graphics person at all, but this way I can still bring my own vision and ideas to life. If that's not good (enough) for you, just don't use it. No hard feelings!
+
+Thank you: Peren (Lin) for IsoRim Waylith and IsoRimZ, Connor (kndzio) for the original IsoRim, and Maru for M3AT: Maru's 3D Animated Toons, whose animated pawns inspired these monsters.</description>
+</ModMetaData>

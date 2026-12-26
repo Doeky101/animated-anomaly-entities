@@ -1,0 +1,9 @@
+# Build output
+Source/bin/
+Source/obj/
+.vs/
+*.user
+
+# Made by RimWorld when uploading to the Workshop
+Assets.zip
+Assets.zip.*
