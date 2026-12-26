@@ -57,6 +57,7 @@ namespace AnimatedEntities.Gorehulk
             public bool carried;                // in someone's arms, and which way round
             public float heldYaw;
             public float? yaw;                  // the way it last faced
+            public Limp limp;                   // its body once it can't hold itself up
             public int[] shotAt;                // per spine: the tick it was shot, or null while none was
             public readonly bool[] lost = new bool[4];    // clusters of spines torn away
             public int lookFrame = -1000;
@@ -135,6 +136,7 @@ namespace AnimatedEntities.Gorehulk
             if (!hulks.TryGetValue(pawn.thingIDNumber, out me))
             {
                 me = new Hulk { build = HulkBuild.Of(pawn.thingIDNumber) };
+                me.limp = Limp.Of(pawn);
                 hulks[pawn.thingIDNumber] = me;
             }
             int frame = Time.frameCount;
@@ -186,16 +188,24 @@ namespace AnimatedEntities.Gorehulk
                 me.heldYaw = yaw;
             }
             me.carried = carrier != null;
+            if (me.limp.doll != null && limp && carrier == null)
+            {
+                yaw = me.limp.doll.yaw;
+            }
             me.yaw = platform == null ? yaw : (float?)null;       // a body lies as it fell
             if (first)
             {
+                me.limp.Update(pawn, loc, yaw, size, limp && platform == null, fresh, me.carried, me.build.mirrored, (standing, going) => nearPose.GoLimp(standing ? Stands(pawn.thingIDNumber) : me.state, me.build, going));
+                me.state.doll = me.limp.doll;
+                me.state.limp = me.limp.shows;
                 Advance(me, pawn, busy, yaw, phase, gait, limp, dead, platform != null, flash, fresh);
                 me.frame = frame;
             }
 
             Vector3 position = new Vector3(loc.x, lift, loc.z);
             Matrix4x4 place = Matrix4x4.Translate(position) * Matrix4x4.Rotate(Quaternion.AngleAxis(yaw, Vector3.up)) * Matrix4x4.Scale(new Vector3(size, size, size));
-            ctx?.NoteSelectionBox(position, yaw, platform != null ? lift : 0f, new Vector3(-0.62f, 0f, limp ? -0.8f : -0.35f) * size, new Vector3(0.62f, limp ? 0.7f : 1.65f, limp ? 0.8f : 0.35f) * size);
+            Vector3 lies = me.limp.Lies(place, position, me.build.mirrored);
+            ctx?.NoteSelectionBox(lies, yaw, platform != null ? lift : 0f, new Vector3(-0.62f, 0f, limp ? -0.8f : -0.35f) * size, new Vector3(0.62f, limp ? 0.7f : 1.65f, limp ? 0.8f : 0.35f) * size);
             if (Api.FigureVisible(new Bounds(new Vector3(0f, 0.9f, 0f), new Vector3(3.2f, 2.6f, 3.2f)), place))
             {
                 float pixels = PixelsPerCell(position);
@@ -216,7 +226,7 @@ namespace AnimatedEntities.Gorehulk
                 }
                 if (lift <= 0f && (ctx == null || !ctx.Measuring))
                 {
-                    GroundShadows.Blob(position, yaw, (limp ? 0.55f : 0.46f) * size, (limp ? 0.85f : 0.40f) * size);
+                    GroundShadows.Blob(lies, yaw, (limp ? 0.55f : 0.46f) * size, (limp ? 0.85f : 0.40f) * size);
                 }
             }
             Sweep(frame);
@@ -384,10 +394,23 @@ namespace AnimatedEntities.Gorehulk
             }
         }
 
+        // How one just standing there is, for a doll of one that went down unseen.
+        private static HulkState Stands(int seed)
+        {
+            return new HulkState { live = 1f, shot = 1000f, seed = seed };
+        }
+
         // Going down: its knees give, then it falls on its face, faster and faster, and the flesh bounces once.
         private static void Fall(Hulk me, ref HulkState s, bool limp, float dt, bool fresh)
         {
             const float Flat = 88f;
+            if (s.doll != null && limp)
+            {
+                s.kneel = 1f;           // (from there it gets up, if it does)
+                s.pitch = Flat;
+                me.spin = 0f;
+                return;
+            }
             if (fresh)
             {
                 s.kneel = limp ? 1f : 0f;
@@ -781,14 +804,14 @@ namespace AnimatedEntities.Gorehulk
             {
                 return;                                   // done, or the game is paused
             }
-            if (me.state.live <= 0f && (me.state.hang <= 0f || me.state.hang >= 1f) && me.state.pitch >= 88f && me.spin == 0f && b.age > 0.5f && b.age < 30f)
+            if (me.state.live <= 0f && (me.state.hang <= 0f || me.state.hang >= 1f) && (me.limp.doll != null ? me.limp.Asleep : me.state.pitch >= 88f && me.spin == 0f) && b.age > 0.5f && b.age < 30f)
             {
                 return;                                   // a corpse: nothing moves
             }
             if (b.age < 0.5f && frame - b.posedFrame < 8)
             {
                 int every = close ? (crowd > 14 ? 2 : 1) : crowd > 45 ? 4 : crowd > 20 ? 3 : 2;
-                bool asleep = me.state.kneel >= 1f && me.state.pitch >= 87f && me.spin == 0f;
+                bool asleep = me.limp.doll != null ? me.limp.Asleep : me.state.kneel >= 1f && me.state.pitch >= 87f && me.spin == 0f;
                 if ((frame + id) % every != 0 || asleep && b.age < (me.state.live > 0f ? 0.05f : 0.45f))
                 {
                     return;

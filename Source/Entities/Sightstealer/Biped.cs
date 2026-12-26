@@ -50,6 +50,41 @@ namespace AnimatedEntities.Sightstealer
 
         partial void After(in State s);
 
+        // ---- gone limp (Doll)
+        private DollFrame frame;
+        private float[] sizes;
+
+        // A doll that starts from how it stands now.
+        internal Doll GoLimp(in State s, Build build, Vector3 going)
+        {
+            State from = s;
+            from.doll = null;
+            Pose(from, build);
+            return new Doll(frame ?? (frame = new DollFrame(model.names, model.joints, model.parents, Plan)), bones, going);
+        }
+
+        // Lying as its doll does, or partly (getting up).
+        private void Lie(in State s, Build build)
+        {
+            const float Lost = 0.06f;
+            if (sizes == null)
+            {
+                sizes = new float[bones.Length];
+                System.Array.Fill(sizes, 1f);
+            }
+            sizes[head] = s.noHead ? Lost : build.head;
+            sizes[hand[0]] = build.handL;
+            sizes[hand[1]] = build.handR;
+            sizes[lostL] = (lostL == hand[0] ? build.handL : 1f) * (s.noHandL ? Lost : Mathf.Max(Lost, s.grown[0]));
+            sizes[lostR] = (lostR == hand[1] ? build.handR : 1f) * (s.noHandR ? Lost : Mathf.Max(Lost, s.grown[1]));
+            sizes[arm[0]] = s.noArmL ? Lost : 1f;
+            sizes[arm[1]] = s.noArmR ? Lost : 1f;
+            sizes[legs[0].low] = s.noLegL ? Lost : 1f;
+            sizes[legs[1].low] = s.noLegR ? Lost : 1f;
+            s.doll.Lie(bones, sizes, s.limp, s.live > 0f ? Mathf.Sin(s.time * 1.9f) : 0f);
+            After(s);
+        }
+
         public static readonly bool Topples = true, Fixed = false;
 
         // The bones a wound in an area may be put on, and where one that is gone was joined.
@@ -96,6 +131,11 @@ namespace AnimatedEntities.Sightstealer
                 size[i] = 1f;
             }
             move = tilt = Vector3.zero;
+            if (s.doll != null && s.limp >= 1f)
+            {
+                Lie(s, build);
+                return;
+            }
             float t = s.time + (s.seed & 1023) * 1.73f;
             float fallen = Mathf.Clamp01(s.pitch / 88f), down = Mathf.Max(fallen, s.kneel), up = (1f - down) * (1f - s.held), g = s.gait * up;
             float fit = s.held * s.live * Mathf.Clamp01(1.7f * Mathf.Sin(t * 0.8f + 1.4f * Mathf.Sin(t * 0.31f)) - 0.4f);     // heaving against its chains, now and then
@@ -137,6 +177,10 @@ namespace AnimatedEntities.Sightstealer
             After(s);
             Place(legs[0], s, g, fallen, fit, t, s.noLegL);
             Place(legs[1], s, g, fallen, fit, t, s.noLegR);
+            if (s.doll != null && s.limp > 0f)
+            {
+                Lie(s, build);
+            }
         }
 
         private void Place(in Leg l, in State s, float g, float fallen, float fit, float t, bool gone)

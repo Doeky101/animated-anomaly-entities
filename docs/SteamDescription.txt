@@ -1,5 +1,5 @@
 [h1]Animated Anomaly Entities (IsoRim)[/h1]
-[i]Fourteen Anomaly entities, remodelled and animated for IsoRim Waylith's 3D view.[/i]
+[i]Fourteen Anomaly entities, remodelled and animated for the 3D view of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715]IsoRim Waylith[/url].[/i]
 
 They scuttle, drag, twitch and stalk. Every entity has its own detailed model, its own way of moving and its own way of killing. Grim, not cute.
 
@@ -10,7 +10,7 @@ They scuttle, drag, twitch and stalk. Every entity has its own detailed model, i
 [*][b]Bulbfreak[/b] and [b]Dreadmeld[/b]: mountains of bodies, hauling themselves along
 [*][b]Sightstealer[/b]: comes out of hiding with a scream
 [*][b]Noctol[/b]: creeps upright, hunts on all fours, eyes shining in the dark
-[*][b]Revenant[/b]: opens its great eye when it hypnotizes someone
+[*][b]Revenant[/b]: opens its great eye when it hypnotizes someone, and melts away when killed until only its spine is left
 [*][b]Chimera[/b]: stalks low, roars, then charges
 [*][b]Metalhorror[/b]: a wave of wires and blades, with a figure for each of its three stages
 [*][b]Devourer[/b]: swells up with whoever it swallowed, still struggling inside
@@ -19,14 +19,18 @@ They scuttle, drag, twitch and stalk. Every entity has its own detailed model, i
 [/list]
 All of them show their wounds and move on holding platforms and when carried.
 
+[b]Loose bodies:[/b] sightstealers, revenants, toughspikes, gorehulks and noctols go limp when they fall. The blow throws them, and they land differently every time.
+
 [h2]Settings[/h2]
 [list]
 [*]Choose which entities get the new look: hold the mouse button and drag over the list to tick several at once
 [*]Size and detail distance for each entity
 [*]Lighter models from a distance and in crowds, to keep big fights smooth
+[*]Loose bodies on or off
 [/list]
 
 [h2]Fighting between floors (with IsoRimZ)[/h2]
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834]IsoRimZ[/url] installed:
 [list]
 [*]Entities take the stairs after people on other floors
 [*]Entities with a ranged attack can shoot at people on other floors
@@ -50,10 +54,13 @@ This mod is almost entirely made by AI: the models, the textures, the animations
 
 [h2]Thank you[/h2]
 [list]
-[*][b]Peren (Lin)[/b] for [b]IsoRim Waylith[/b] and [b]IsoRimZ[/b], and for the figure API that makes this mod possible
+[*][b]Peren (Lin)[/b] for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715]IsoRim Waylith[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834]IsoRimZ[/url], and for the figure API that makes this mod possible
 [*][b]Connor (kndzio)[/b] for the original [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819266222]IsoRim[/url]
 [*][b]Maru[/b] for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3839520750]M3AT: Maru's 3D Animated Toons[/url], whose animated pawns inspired these monsters
 [/list]
+
+[h2]Source code[/h2]
+Everything is on [url=https://github.com/Doeky101/animated-anomaly-entities]GitHub[/url]: the code, the models and the pictures.
 
 [h2]Licence[/h2]
 MIT: use, change and share it as you like, as long as you keep the licence text with it.

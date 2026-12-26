@@ -12,6 +12,20 @@ namespace AnimatedEntities.Sightstealer
         private const float WalkReach = 0.20f, RunReach = 0.33f, WalkDuty = 0.62f, RunDuty = 0.40f, WalkLift = 0.12f, RunLift = 0.20f, StepWidth = 0.55f, StepAt = 0.0f;
         private const float KneelHigh = 0.40f, ProneHigh = 0.125f, HeldHigh = 0.13f, LowFoot = 0.05f, LooseAnkle = 94f, HeldAnkle = 25f;
         private static readonly Vector3 KneelFoot = new Vector3(0f, 0.075f, -0.44f), ProneFoot = new Vector3(0f, -0.07f, 0.0f), HeldFoot = new Vector3(0f, 0.10f, 0.02f);
+        private static readonly DollPlan Plan = new DollPlan
+        {
+            tipL = new Vector3(0f, -0.13f, 0.17f), tipR = new Vector3(-0.02f, -0.13f, 0.17f), crown = new Vector3(0f, 0.11f, 0.02f), chin = new Vector3(0f, -0.01f, 0.10f),
+            loose =
+            {
+                { "jaw", new Vector3(13f, 0f, 0f) }, { "clL0", new Vector3(14f, 9f, 0f) }, { "clL1", new Vector3(21f, 3f, 0f) }, { "clL2", new Vector3(28f, -3f, 0f) }, { "clL3", new Vector3(35f, -9f, 0f) },
+                { "clR0", new Vector3(14f, -9f, 0f) }, { "clR1", new Vector3(21f, -3f, 0f) }, { "clR2", new Vector3(28f, 3f, 0f) }, { "clR3", new Vector3(35f, 9f, 0f) }
+            },
+            ends =
+            {
+                { "clL0", new Vector3(0.06f, -0.19f, 0.19f) }, { "clL1", new Vector3(0.02f, -0.19f, 0.19f) }, { "clL2", new Vector3(-0.02f, -0.19f, 0.19f) }, { "clL3", new Vector3(-0.06f, -0.19f, 0.19f) },
+                { "clR0", new Vector3(-0.06f, -0.19f, 0.19f) }, { "clR1", new Vector3(-0.02f, -0.19f, 0.19f) }, { "clR2", new Vector3(0.02f, -0.19f, 0.19f) }, { "clR3", new Vector3(0.06f, -0.19f, 0.19f) }
+            }
+        };
         private int lostL, lostR;
         private readonly int[] claws = new int[8];
 

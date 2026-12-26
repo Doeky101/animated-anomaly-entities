@@ -58,6 +58,7 @@ namespace AnimatedEntities.Toughspike
             public bool carried;                // in someone's arms, and which way round
             public float heldYaw;
             public float? yaw;                  // the way it last faced
+            public Limp limp;                   // its body once it can't hold itself up
             public int lookFrame = -1000;
             public Thing prey;                  // what its head follows
             public readonly List<Wound> wounds = new List<Wound>();
@@ -138,6 +139,7 @@ namespace AnimatedEntities.Toughspike
             {
                 me = new One { build = Build.Of(pawn.thingIDNumber), sleep = pawn.TryGetComp<CompCanBeDormant>(), activity = pawn.TryGetComp<CompActivity>() };
                 me.state = State.New();
+                me.limp = Limp.Of(pawn);
                 ones[pawn.thingIDNumber] = me;
             }
             int frame = Time.frameCount;
@@ -198,16 +200,24 @@ namespace AnimatedEntities.Toughspike
                 me.heldYaw = yaw;
             }
             me.carried = carrier != null;
+            if (me.limp.doll != null && limp && carrier == null)
+            {
+                yaw = me.limp.doll.yaw;
+            }
             me.yaw = platform == null ? yaw : (float?)null;       // a body lies as it fell
             if (first)
             {
+                me.limp.Update(pawn, loc, yaw, size, limp && platform == null, fresh, me.carried, me.build.mirrored, (standing, going) => nearPose.GoLimp(standing ? Stands(pawn.thingIDNumber) : me.state, me.build, going));
+                me.state.doll = me.limp.doll;
+                me.state.limp = me.limp.shows;
                 Advance(me, pawn, busy, yaw, phase, gait, limp, dead, dormant, platform != null, flash, fresh);
                 me.frame = frame;
             }
 
             Vector3 position = new Vector3(loc.x, lift, loc.z);
             Matrix4x4 place = Matrix4x4.Translate(position) * Matrix4x4.Rotate(Quaternion.AngleAxis(yaw, Vector3.up)) * Matrix4x4.Scale(new Vector3(size, size, size));
-            ctx?.NoteSelectionBox(position, yaw, platform != null ? lift : 0f, new Vector3(-Motion.HalfWidth, 0f, limp ? -Mathf.Max(0.8f, Motion.HalfDeep) : -Motion.HalfDeep) * size, new Vector3(Motion.HalfWidth, limp ? 0.6f : Motion.Tall, limp ? Mathf.Max(0.8f, Motion.HalfDeep) : Motion.HalfDeep) * size);
+            Vector3 lies = me.limp.Lies(place, position, me.build.mirrored);
+            ctx?.NoteSelectionBox(lies, yaw, platform != null ? lift : 0f, new Vector3(-Motion.HalfWidth, 0f, limp ? -Mathf.Max(0.8f, Motion.HalfDeep) : -Motion.HalfDeep) * size, new Vector3(Motion.HalfWidth, limp ? 0.6f : Motion.Tall, limp ? Mathf.Max(0.8f, Motion.HalfDeep) : Motion.HalfDeep) * size);
             if (Api.FigureVisible(new Bounds(new Vector3(0f, 0.9f, 0f), new Vector3(4f, 3.4f, 4f)), place))
             {
                 float pixels = PixelsPerCell(position);
@@ -228,7 +238,7 @@ namespace AnimatedEntities.Toughspike
                 }
                 if (lift <= 0f && (ctx == null || !ctx.Measuring))
                 {
-                    GroundShadows.Blob(position, yaw, (limp ? 0.50f : 0.40f) * Motion.Shadow * size, (limp && Motion.Topples ? 0.80f : 0.38f) * Motion.Shadow * size);
+                    GroundShadows.Blob(lies, yaw, (limp ? 0.50f : 0.40f) * Motion.Shadow * size, (limp && Motion.Topples ? 0.80f : 0.38f) * Motion.Shadow * size);
                 }
             }
             Sweep(frame);
@@ -390,13 +400,32 @@ namespace AnimatedEntities.Toughspike
         // Fallen, and come to rest.
         private static bool Still(One me)
         {
+            if (me.limp.doll != null)
+            {
+                return me.limp.Asleep;
+            }
             return me.state.kneel >= 1f && (!Motion.Topples || me.state.pitch >= 87f && me.spin == 0f);
+        }
+
+        // How one just standing there is, for a doll of one that went down unseen.
+        private static State Stands(int seed)
+        {
+            State s = State.New();
+            s.seed = seed;
+            return s;
         }
 
         // Going down: its knees give, then it falls on its face, faster and faster, and it bounces once.
         private static void Fall(One me, ref State s, bool limp, float dt, bool fresh)
         {
             const float Flat = 88f;
+            if (s.doll != null && limp)
+            {
+                s.kneel = 1f;           // (from there it gets up, if it does)
+                s.pitch = Motion.Topples ? Flat : 0f;
+                me.spin = 0f;
+                return;
+            }
             if (!Motion.Topples)
             {
                 s.pitch = 0f;

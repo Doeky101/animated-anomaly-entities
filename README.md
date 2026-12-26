@@ -4,7 +4,7 @@
 
 **[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863674934)**
 
-*Fourteen Anomaly entities, remodelled and animated for IsoRim Waylith's 3D view.*
+*Fourteen Anomaly entities, remodelled and animated for the 3D view of [IsoRim Waylith](https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715).*
 
 They scuttle, drag, twitch and stalk. Every entity has its own detailed model, its own way of moving and its own way of killing. Grim, not cute.
 
@@ -15,7 +15,7 @@ They scuttle, drag, twitch and stalk. Every entity has its own detailed model, i
 - **Bulbfreak** and **Dreadmeld**: mountains of bodies, hauling themselves along
 - **Sightstealer**: comes out of hiding with a scream
 - **Noctol**: creeps upright, hunts on all fours, eyes shining in the dark
-- **Revenant**: opens its great eye when it hypnotizes someone
+- **Revenant**: opens its great eye when it hypnotizes someone, and melts away when killed until only its spine is left
 - **Chimera**: stalks low, roars, then charges
 - **Metalhorror**: a wave of wires and blades, with a figure for each of its three stages
 - **Devourer**: swells up with whoever it swallowed, still struggling inside
@@ -23,6 +23,8 @@ They scuttle, drag, twitch and stalk. Every entity has its own detailed model, i
 - **Fleshmass Nucleus**: beating meat in turning cages of dark metal
 
 All of them show their wounds and move on holding platforms and when carried.
+
+**Loose bodies:** sightstealers, revenants, toughspikes, gorehulks and noctols go limp when they fall. The blow throws them, and they land differently every time.
 
 ## Gallery
 
@@ -41,8 +43,11 @@ All of them show their wounds and move on holding platforms and when carried.
 - Choose which entities get the new look: hold the mouse button and drag over the list to tick several at once
 - Size and detail distance for each entity
 - Lighter models from a distance and in crowds, to keep big fights smooth
+- Loose bodies on or off
 
 ## Fighting between floors (with IsoRimZ)
+
+With [IsoRimZ](https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834) installed:
 
 - Entities take the stairs after people on other floors
 - Entities with a ranged attack can shoot at people on other floors
@@ -72,6 +77,7 @@ Copy the folder `AnimatedAnomalyEntities` from this repository into RimWorld's `
 | `AnimatedAnomalyEntities/` | The mod as the game loads it |
 | `Source/` | The C# code |
 | `images/` | The pictures on this page |
+| `CHANGELOG.md` | What changed in each version |
 | `docs/SteamDescription.txt` | The text of the Workshop page, in Steam's own markup |
 
 ## Building
@@ -90,7 +96,7 @@ This mod is almost entirely made by AI: the models, the textures, the animations
 
 ## Thank you
 
-- **Peren (Lin)** for **IsoRim Waylith** and **IsoRimZ**, and for the figure API that makes this mod possible
+- **Peren (Lin)** for [IsoRim Waylith](https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715) and [IsoRimZ](https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834), and for the figure API that makes this mod possible
 - **Connor (kndzio)** for the original [IsoRim](https://steamcommunity.com/sharedfiles/filedetails/?id=3819266222)
 - **Maru** for [M3AT: Maru's 3D Animated Toons](https://steamcommunity.com/sharedfiles/filedetails/?id=3839520750), whose animated pawns inspired these monsters
 

@@ -95,6 +95,8 @@ namespace AnimatedEntities
             }
             Api.AddFigureDrawer(Draw, FigureKinds.Animals);     // (IsoRim offers entities as animals)
             CarriedHook.Install();
+            Blows.Install();
+            Revenant.Dying.Install();
         }
 
         private static bool Draw(FigureDrawContext ctx)

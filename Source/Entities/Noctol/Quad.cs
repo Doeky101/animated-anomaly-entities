@@ -55,6 +55,39 @@ namespace AnimatedEntities.Noctol
 
         partial void After(in State s);
 
+        // ---- gone limp (Doll)
+        private DollFrame frame;
+        private float[] sizes;
+
+        // A doll that starts from how it stands now.
+        internal Doll GoLimp(in State s, Build build, Vector3 going)
+        {
+            State from = s;
+            from.doll = null;
+            Pose(from, build);
+            return new Doll(frame ?? (frame = new DollFrame(model.names, model.joints, model.parents, Plan)), bones, going);
+        }
+
+        // Lying as its doll does, or partly (getting up).
+        private void LieLimp(in State s)
+        {
+            const float Lost = 0.06f;
+            if (sizes == null)
+            {
+                sizes = new float[bones.Length];
+                System.Array.Fill(sizes, 1f);
+            }
+            sizes[headBone] = s.noHead ? Lost : 1f;
+            sizes[limbs[0].low] = s.noArmL ? Lost : 1f;
+            sizes[limbs[1].low] = s.noArmR ? Lost : 1f;
+            sizes[limbs[0].tip] = s.noHandL ? Lost : 1f;
+            sizes[limbs[1].tip] = s.noHandR ? Lost : 1f;
+            sizes[limbs[2].low] = s.noLegL ? Lost : 1f;
+            sizes[limbs[3].low] = s.noLegR ? Lost : 1f;
+            s.doll.Lie(bones, sizes, s.limp, s.live > 0f ? Mathf.Sin(s.time * 1.9f) : 0f);
+            After(s);
+        }
+
         // Cells covered in one stride (at size 1): what the feet push back while on the ground.
         public static float Stride(float run)
         {
@@ -69,6 +102,11 @@ namespace AnimatedEntities.Noctol
                 stretch[i] = Vector3.one;
             }
             move = tilt = Vector3.zero;
+            if (s.doll != null && s.limp >= 1f)
+            {
+                LieLimp(s);
+                return;
+            }
             float t = s.time + (s.seed & 1023) * 1.73f, up = (1f - s.kneel) * (1f - s.held);
             float fit = s.held * s.live * Mathf.Clamp01(1.7f * Mathf.Sin(t * 0.8f + 1.4f * Mathf.Sin(t * 0.31f)) - 0.4f);     // heaving against its chains, now and then
             for (int i = 0; i < 4; i++)
@@ -122,6 +160,10 @@ namespace AnimatedEntities.Noctol
                 bones[i] = (parent < 0 ? root : bones[parent]) * m * Matrix4x4.Translate(-j);
             }
             After(s);
+            if (s.doll != null && s.limp > 0f)
+            {
+                LieLimp(s);
+            }
         }
 
         private static Quaternion Turned(Vector3 r)

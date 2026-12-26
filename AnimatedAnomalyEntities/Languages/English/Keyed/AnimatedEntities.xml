@@ -17,6 +17,9 @@
   <AnimatedEntities.FarModels>Light models from a distance and in big groups (faster)</AnimatedEntities.FarModels>
   <AnimatedEntities.FarModels.Tip>Off: always the detailed model, which costs more in big fights.</AnimatedEntities.FarModels.Tip>
 
+  <AnimatedEntities.Ragdolls>Loose bodies (sightstealer, revenant, toughspike, gorehulk, noctol)</AnimatedEntities.Ragdolls>
+  <AnimatedEntities.Ragdolls.Tip>Bodies are thrown by the blow that fells them and land differently every time. Off: they fall in a fixed way.</AnimatedEntities.Ragdolls.Tip>
+
   <AnimatedEntities.Floors>Other floors (IsoRimZ)</AnimatedEntities.Floors>
   <AnimatedEntities.FloorsMissing>Other floors (needs IsoRimZ, which is not running)</AnimatedEntities.FloorsMissing>
   <AnimatedEntities.FloorCombat>Entities can attack people on other floors</AnimatedEntities.FloorCombat>

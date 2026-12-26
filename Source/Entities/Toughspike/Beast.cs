@@ -12,6 +12,19 @@ namespace AnimatedEntities.Toughspike
         private const float WalkReach = 0.185f, RunReach = 0.27f, WalkDuty = 0.62f, RunDuty = 0.48f, WalkLift = 0.11f, RunLift = 0.16f, StepWidth = 0.85f, StepAt = 0.0f;
         private const float KneelHigh = 0.40f, ProneHigh = 0.40f, HeldHigh = 0.36f, LowFoot = 0.13f, LooseAnkle = 118f, HeldAnkle = 10f;
         private static readonly Vector3 KneelFoot = new Vector3(0f, 0.15f, -0.46f), ProneFoot = new Vector3(0f, -0.16f, 0.06f), HeldFoot = new Vector3(0f, 0.10f, -0.05f);
+        private static readonly DollPlan Plan = new DollPlan
+        {
+            tipL = new Vector3(0.27f, -0.60f, 0.62f), tipR = new Vector3(-0.30f, -0.42f, 0.74f), crown = new Vector3(0f, 0.05f, 0.04f), chin = new Vector3(0f, -0.04f, 0.14f),
+            hips = new Vector3(0.17f, 0.18f, 0.27f), waist = new Vector3(0.28f, 0.22f, 0.27f), shoulders = new Vector3(0.12f, 0.14f, 0.24f),
+            skull = 0.09f, face = 0.10f, elbow = 0.10f, wrist = 0.08f, tip = 0.012f, knee = 0.10f, ankle = 0.09f, ball = 0.05f, lying = 0.42f, push = 0.7f,
+            loose = { { "jaw", new Vector3(12f, 0f, 0f) }, { "sg0", new Vector3(18f, 0f, 0f) }, { "sg1", new Vector3(26f, 0f, 0f) }, { "sg2", new Vector3(12f, 0f, 0f) }, { "sg3", new Vector3(22f, 0f, 0f) } },
+            ends =
+            {
+                { "legLtoe", new Vector3(0f, -0.04f, 0.21f) }, { "legRtoe", new Vector3(0f, -0.04f, 0.21f) },
+                { "sf0", new Vector3(-0.16f, -0.05f, 0.16f) }, { "sf1", new Vector3(0.16f, -0.05f, 0.16f) }, { "sf2", new Vector3(-0.09f, -0.03f, 0.18f) }, { "sf3", new Vector3(0.09f, -0.03f, 0.18f) },
+                { "sg0", new Vector3(0.05f, -0.22f, 0.06f) }, { "sg1", new Vector3(-0.05f, -0.22f, 0.06f) }, { "sg2", new Vector3(0.03f, -0.18f, 0.06f) }, { "sg3", new Vector3(-0.03f, -0.18f, 0.06f) }
+            }
+        };
         private int lostL, lostR;
         private readonly int[] small = new int[4], tips = new int[4];
 

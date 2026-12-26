@@ -3,6 +3,7 @@
   <name>Animated Anomaly Entities (IsoRim)</name>
   <author>Duke Peekawat</author>
   <packageId>DukePeekawat.AnimatedAnomalyEntities</packageId>
+  <modVersion>1.1</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -32,16 +33,20 @@
   </loadAfter>
   <description>Fourteen Anomaly entities, remodelled and animated for IsoRim Waylith's 3D view. They scuttle, drag, twitch and stalk: grim, not cute.
 
-Fingerspike, toughspike, trispike, gorehulk, bulbfreak, dreadmeld, sightstealer, noctol, revenant, chimera, metalhorror, devourer, nociosphere and fleshmass nucleus. All of them show their wounds and move on holding platforms and when carried.
+Fingerspike, toughspike, trispike, gorehulk, bulbfreak, dreadmeld, sightstealer, noctol, revenant, chimera, metalhorror, devourer, nociosphere and fleshmass nucleus. All of them show their wounds and move on holding platforms and when carried. Sightstealers, revenants, toughspikes, gorehulks and noctols go limp when they fall: the blow throws them, and they land differently every time. A killed revenant melts away until only its spine is left.
 
 Settings:
 - Choose which entities get the new look (hold the mouse button and drag over the list).
 - Size and detail distance for each entity.
 - Lighter models from a distance and in crowds.
+- Loose bodies on or off.
 
 With IsoRimZ (recommended), entities take the stairs after people on other floors, those with a ranged attack can shoot at people on other floors, the nociosphere can teleport there, and devourers can leap there (off by default). Each can be switched off.
 
 Requires IsoRim Waylith, Harmony and the Anomaly DLC. Safe to add to or remove from a save.
+
+IsoRim Waylith: https://steamcommunity.com/sharedfiles/filedetails/?id=3819577715
+IsoRimZ (recommended): https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834
 
 Made with AI: this mod is almost entirely made by AI: the models, the textures, the animations and the code. I'm not a graphics person at all, but this way I can still bring my own vision and ideas to life. If that's not good (enough) for you, just don't use it. No hard feelings!
 

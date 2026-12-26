@@ -26,6 +26,8 @@ namespace AnimatedEntities.Revenant
         public float activity;           // an entity's activity level
         public float live, time;
         public int seed, lost;
+        internal Doll doll;              // gone limp: how it lies; null: it holds itself up
+        public float limp;               // how much of the doll shows, the rest being its own pose: 1 .. 0 as it gets up
 
         public static State New()
         {

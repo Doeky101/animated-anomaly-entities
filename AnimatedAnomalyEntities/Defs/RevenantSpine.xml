@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What a dead revenant leaves behind. -->
+  <IsoRim.ModelDef MayRequire="Peren.IsoRim17,Ludeon.RimWorld.Anomaly">
+    <defName>AnimatedEntities_RevenantSpine</defName>
+    <thingDef>RevenantSpine</thingDef>
+    <model>Models/Items/revenant_spine.obj</model>
+    <scale>3</scale>
+    <overArt>true</overArt>
+  </IsoRim.ModelDef>
+
+</Defs>

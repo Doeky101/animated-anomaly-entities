@@ -10,6 +10,26 @@ namespace AnimatedEntities.Noctol
         public static readonly int[] Shooters = { };
         public static readonly bool Topples = false, Fixed = false, Stalks = false;
         private const float WalkReach = 0.21f, RunReach = 0.43f, WalkDuty = 0.64f, RunDuty = 0.38f, WalkLift = 0.13f, RunLift = 0.17f, LowFoot = 0.05f;
+        private static readonly DollPlan Plan = new DollPlan
+        {
+            arm = new[] { "leg0up", "leg1up" }, fore = new[] { "leg0low", "leg1low" }, hand = new[] { "leg0tip", "leg1tip" },
+            up = new[] { "leg2up", "leg3up" }, low = new[] { "leg2low", "leg3low" }, foot = new[] { "leg2tip", "leg3tip" }, toe = new[] { "leg2toe", "leg3toe" },
+            tipL = new Vector3(0f, -0.13f, 0.11f), tipR = new Vector3(0f, -0.11f, 0.13f), crown = new Vector3(0f, 0.05f, 0.06f), chin = new Vector3(0f, -0.02f, 0.26f),
+            hips = new Vector3(0.12f, 0.13f, 0.15f), waist = new Vector3(0.15f, 0.18f, 0.17f), shoulders = new Vector3(0.09f, 0.12f, 0.16f),
+            skull = 0.08f, face = 0.08f, slack = "tail", elbow = 0.055f, wrist = 0.045f, knee = 0.07f, ankle = 0.05f, ball = 0.035f, lying = 0.32f, push = 0.9f,
+            loose =
+            {
+                { "jaw", new Vector3(12f, 0f, 0f) }, { "tail0", new Vector3(0f, 9f, 0f) }, { "tail1", new Vector3(-6f, 17f, 0f) }, { "tail2", new Vector3(4f, 22f, 0f) },
+                { "cl00", new Vector3(12f, 0f, 0f) }, { "cl01", new Vector3(33f, 0f, 0f) }, { "cl02", new Vector3(26f, 0f, 0f) }, { "cl03", new Vector3(19f, 0f, 0f) }, { "cl10", new Vector3(19f, 0f, 0f) }, { "cl11", new Vector3(12f, 0f, 0f) }, { "cl12", new Vector3(33f, 0f, 0f) }, { "cl13", new Vector3(26f, 0f, 0f) }
+            },
+            ends =
+            {
+                { "leg2toe", new Vector3(0f, -0.03f, 0.21f) }, { "leg3toe", new Vector3(0f, -0.03f, 0.21f) },
+                { "tail0", new Vector3(0f, -0.12f, -0.30f) }, { "tail1", new Vector3(0.04f, 0.03f, -0.31f) }, { "tail2", new Vector3(0f, 0.12f, -0.18f) },
+                { "cl00", new Vector3(0.07f, -0.25f, 0.17f) }, { "cl01", new Vector3(0.03f, -0.25f, 0.17f) }, { "cl02", new Vector3(-0.03f, -0.25f, 0.17f) }, { "cl03", new Vector3(-0.07f, -0.25f, 0.17f) },
+                { "cl10", new Vector3(-0.07f, -0.25f, 0.17f) }, { "cl11", new Vector3(-0.03f, -0.25f, 0.17f) }, { "cl12", new Vector3(0.03f, -0.25f, 0.17f) }, { "cl13", new Vector3(0.07f, -0.25f, 0.17f) }
+            }
+        };
         private int headBone, pelvis, spine, chest, neck, jaw;
         private readonly int[] tail = new int[3], claw = new int[8];
 

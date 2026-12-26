@@ -12,6 +12,22 @@ namespace AnimatedEntities.Revenant
         private const float WalkReach = 0.24f, RunReach = 0.42f, WalkDuty = 0.64f, RunDuty = 0.46f, WalkLift = 0.07f, RunLift = 0.17f, StepWidth = 0.75f, StepAt = -0.01f;
         private const float KneelHigh = 0.58f, ProneHigh = 0.12f, HeldHigh = 0.14f, LowFoot = 0.05f, LooseAnkle = 98f, HeldAnkle = 28f;
         private static readonly Vector3 KneelFoot = new Vector3(0f, 0.07f, -0.60f), ProneFoot = new Vector3(0f, 0.0f, 0f), HeldFoot = new Vector3(0f, 0.12f, 0.02f);
+        private static readonly DollPlan Plan = new DollPlan
+        {
+            tipL = new Vector3(0f, -0.10f, 0.04f), tipR = new Vector3(0f, -0.09f, 0.06f), crown = new Vector3(0f, 0.22f, 0.0f), chin = new Vector3(0f, 0.02f, 0.11f),
+            waist = new Vector3(0.09f, 0.11f, 0.08f), shoulders = new Vector3(0.07f, 0.09f, 0.07f), hips = new Vector3(0.10f, 0.11f, 0.12f), skull = 0.12f, face = 0.08f, slack = "ra", lying = 0.27f, push = 0.95f,
+            loose =
+            {
+                { "jaw", new Vector3(10f, 0f, 0f) }, { "faL0", new Vector3(9f, 0f, 0f) }, { "fbL0", new Vector3(22f, 0f, 0f) }, { "faL1", new Vector3(27f, 0f, 0f) }, { "fbL1", new Vector3(14f, 0f, 0f) }, { "faL2", new Vector3(21f, 0f, 0f) }, { "fbL2", new Vector3(38f, 0f, 0f) }, { "faL3", new Vector3(15f, 0f, 0f) }, { "fbL3", new Vector3(30f, 0f, 0f) },
+                { "faR0", new Vector3(9f, 0f, 0f) }, { "fbR0", new Vector3(22f, 0f, 0f) }, { "faR1", new Vector3(27f, 0f, 0f) }, { "fbR1", new Vector3(14f, 0f, 0f) }, { "faR2", new Vector3(21f, 0f, 0f) }, { "fbR2", new Vector3(38f, 0f, 0f) }, { "faR3", new Vector3(15f, 0f, 0f) }, { "fbR3", new Vector3(30f, 0f, 0f) }
+            },
+            ends =
+            {
+                { "faL0", new Vector3(-0.06f, -0.12f, 0.06f) }, { "fbL0", new Vector3(-0.08f, -0.19f, 0.05f) }, { "faL1", new Vector3(-0.02f, -0.12f, 0.06f) }, { "fbL1", new Vector3(-0.03f, -0.19f, 0.05f) }, { "faL2", new Vector3(0.02f, -0.12f, 0.06f) }, { "fbL2", new Vector3(0.02f, -0.19f, 0.05f) }, { "faL3", new Vector3(0.06f, -0.12f, 0.06f) }, { "fbL3", new Vector3(0.07f, -0.19f, 0.05f) },
+                { "faR0", new Vector3(-0.06f, -0.12f, 0.06f) }, { "fbR0", new Vector3(-0.08f, -0.19f, 0.05f) }, { "faR1", new Vector3(-0.02f, -0.12f, 0.06f) }, { "fbR1", new Vector3(-0.03f, -0.19f, 0.05f) }, { "faR2", new Vector3(0.02f, -0.12f, 0.06f) }, { "fbR2", new Vector3(0.02f, -0.19f, 0.05f) }, { "faR3", new Vector3(0.06f, -0.12f, 0.06f) }, { "fbR3", new Vector3(0.07f, -0.19f, 0.05f) },
+                { "rag0", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah0", new Vector3(0f, -0.55f, 0f) }, { "rag1", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah1", new Vector3(0f, -0.55f, 0f) }, { "rag2", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah2", new Vector3(0f, -0.55f, 0f) }, { "rag3", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah3", new Vector3(0f, -0.55f, 0f) }, { "rag4", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah4", new Vector3(0f, -0.55f, 0f) }, { "rag5", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah5", new Vector3(0f, -0.55f, 0f) }, { "rag6", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah6", new Vector3(0f, -0.55f, 0f) }, { "rag7", new Vector3(0.02f, -0.34f, 0.02f) }, { "rah7", new Vector3(0f, -0.55f, 0f) }
+            }
+        };
         private int lostL, lostR, ball;
         private readonly int[] lid = new int[2], thumb = new int[2], near = new int[8], tip = new int[8], rag = new int[8], hem = new int[8];
         private int[] tatter;

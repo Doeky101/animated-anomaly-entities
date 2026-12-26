@@ -47,6 +47,8 @@ namespace AnimatedEntities.Gorehulk
         public float look;           // degrees it turns its head to the right
         public float live, time;
         public int seed;
+        internal Doll doll;              // gone limp: how it lies; null: it holds itself up
+        public float limp;               // how much of the doll shows, the rest being its own pose: 1 .. 0 as it gets up
         public bool noClubL, noClubR, noArmL, noArmR, noLegL, noLegR, noHead;
     }
 
@@ -94,6 +96,54 @@ namespace AnimatedEntities.Gorehulk
             firstLeg = legs[0].up;
         }
 
+        // ---- gone limp (Doll)
+        private DollFrame frame;
+        private float[] sizes;
+
+        // A doll that starts from how it stands now.
+        internal Doll GoLimp(in HulkState s, HulkBuild build, Vector3 going)
+        {
+            HulkState from = s;
+            from.doll = null;
+            Pose(from, build);
+            return new Doll(frame ?? (frame = new DollFrame(model.names, model.joints, model.parents, Plan)), bones, going);
+        }
+
+        // Lying as its doll does, or partly (getting up).
+        private void Lie(in HulkState s, HulkBuild build)
+        {
+            const float Lost = 0.3f;
+            if (sizes == null)
+            {
+                sizes = new float[bones.Length];
+                System.Array.Fill(sizes, 1f);
+            }
+            sizes[head] = s.noHead ? Lost : build.head;
+            sizes[club[0]] = s.noClubL ? Lost : build.clubL;
+            sizes[club[1]] = s.noClubR ? Lost : build.clubR;
+            sizes[arm[0]] = s.noArmL ? Lost : 1f;
+            sizes[arm[1]] = s.noArmR ? Lost : 1f;
+            sizes[legs[0].low] = s.noLegL ? Lost : 1f;
+            sizes[legs[1].low] = s.noLegR ? Lost : 1f;
+            sizes[belly] = build.belly;
+            sizes[hand] = build.hand;
+            for (int i = 0; i < 5; i++)
+            {
+                sizes[xf[i]] = build.fingers[i];
+                sizes[lump[i]] = build.lumps[i];
+            }
+            s.doll.Lie(bones, sizes, s.limp, s.live > 0f ? 0.8f * Mathf.Sin(s.time * 1.6f) : 0f);
+        }
+
+        private static readonly DollPlan Plan = new DollPlan
+        {
+            hand = new[] { "clubL", "clubR" }, toe = null, sole = new Vector3(0f, -0.05f, 0.17f),
+            tipL = new Vector3(0f, -0.44f, 0.18f), tipR = new Vector3(0f, -0.38f, 0.22f), crown = new Vector3(0f, 0.26f, -0.04f), chin = new Vector3(0f, 0.02f, 0.14f),
+            hips = new Vector3(0.20f, 0.22f, 0.22f), waist = new Vector3(0.33f, 0.42f, 0.29f), shoulders = new Vector3(0.24f, 0.20f, 0.27f),
+            skull = 0.13f, face = 0.10f, elbow = 0.17f, wrist = 0.17f, tip = 0.10f, knee = 0.13f, ankle = 0.10f, ball = 0.05f, lying = 0.50f, push = 0.6f,
+            loose = { { "jaw", new Vector3(9f, 0f, 0f) }, { "belly", new Vector3(4f, 0f, 0f) } }
+        };
+
         // Cells covered in one stride.
         public const float Stride = 1.02f;
 
@@ -104,6 +154,11 @@ namespace AnimatedEntities.Gorehulk
                 turn[i] = Vector3.zero;
                 shift[i] = Vector3.zero;
                 size[i] = 1f;
+            }
+            if (s.doll != null && s.limp >= 1f)
+            {
+                Lie(s, build);
+                return;
             }
             float t = s.time + (s.seed & 1023) * 1.73f;
             float fallen = Mathf.Clamp01(s.pitch / 88f), down = Mathf.Max(fallen, s.kneel), up = (1f - down) * (1f - s.held);
@@ -241,6 +296,10 @@ namespace AnimatedEntities.Gorehulk
             }
             Place(legs[0], s, g, fallen, fit, t, s.noLegL);
             Place(legs[1], s, g, fallen, fit, t, s.noLegR);
+            if (s.doll != null && s.limp > 0f)
+            {
+                Lie(s, build);
+            }
         }
 
         private void Swing(int i, float back, float hit, float up, ref Vector3 tilt, ref Vector3 move)

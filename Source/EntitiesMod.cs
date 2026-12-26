@@ -20,7 +20,7 @@ namespace AnimatedEntities
 
     public sealed class EntitiesSettings : ModSettings
     {
-        public bool wounds = true, farModels = true;
+        public bool wounds = true, farModels = true, ragdolls = true;
         // With IsoRimZ. The last two count only while the first is on.
         public bool floorCombat = true, floorTeleport = true, floorLeap = false;
 
@@ -39,6 +39,7 @@ namespace AnimatedEntities
         {
             Scribe_Values.Look(ref wounds, "wounds", true);
             Scribe_Values.Look(ref farModels, "farModels", true);
+            Scribe_Values.Look(ref ragdolls, "ragdolls", true);
             Scribe_Values.Look(ref floorCombat, "floorCombat", true);
             Scribe_Values.Look(ref floorTeleport, "floorTeleport", true);
             Scribe_Values.Look(ref floorLeap, "floorLeap", false);
@@ -60,7 +61,7 @@ namespace AnimatedEntities
 
         public void Reset()
         {
-            wounds = farModels = floorCombat = floorTeleport = true;
+            wounds = farModels = ragdolls = floorCombat = floorTeleport = true;
             floorLeap = false;
             for (int i = 0; i < looks.Length; i++)
             {
@@ -100,6 +101,7 @@ namespace AnimatedEntities
             y += Gap;
             Tick(inner.width, ref y, 0f, "Wounds", ref Settings.wounds, true);
             Tick(inner.width, ref y, 0f, "FarModels", ref Settings.farModels, true);
+            Tick(inner.width, ref y, 0f, "Ragdolls", ref Settings.ragdolls, true);
             y += Gap;
             Floors(inner.width, ref y);
             Text.Anchor = TextAnchor.UpperLeft;

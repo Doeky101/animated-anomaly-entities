@@ -31,6 +31,7 @@ namespace AnimatedEntities.Revenant
             public Vector3[] from;      // rest places, dented by wounds
             public int[] extra;         // corners drawn again for the wounds' skin
             public Vector3[] at, normal;
+            public Color32[] colours, melting;
             public int posedFrame = -1000;
             public float age = 1000f;   // seconds since it was posed
         }
@@ -60,6 +61,9 @@ namespace AnimatedEntities.Revenant
             public bool carried;                // in someone's arms, and which way round
             public float heldYaw;
             public float? yaw;                  // the way it last faced
+            public Limp limp;                   // its body once it can't hold itself up
+            public Dying.One dying;             // dead: its flesh melts off its spine
+            public Vector3 went;                // how far that has dragged itself, in the model's space
             public int lookFrame = -1000;
             public Thing prey;                  // what its head follows
             public readonly List<Wound> wounds = new List<Wound>();
@@ -143,12 +147,14 @@ namespace AnimatedEntities.Revenant
             {
                 me = new One { build = Build.Of(pawn.thingIDNumber), sleep = pawn.TryGetComp<CompCanBeDormant>(), activity = pawn.TryGetComp<CompActivity>() };
                 me.state = State.New();
+                me.limp = Limp.Of(pawn);
                 ones[pawn.thingIDNumber] = me;
             }
             int frame = Time.frameCount;
             bool first = me.frame != frame, fresh = frame - me.frame > 3;
             Building_HoldingPlatform platform = pawn.ParentHolder as Building_HoldingPlatform;
-            bool dead = pawn.Dead, limp = platform == null && (dead || pawn.Downed || CarriedHook.Carrier(pawn) != null);
+            Dying.One dying = me.dying = Dying.Of(pawn);
+            bool dead = pawn.Dead || dying != null, limp = platform == null && (dead || pawn.Downed || CarriedHook.Carrier(pawn) != null);
             Pawn carrier = CarriedHook.Carrier(pawn);
             bool dormant = platform == null && !limp && me.sleep != null && !me.sleep.Awake;
             limp |= platform == null && pawn.GetPosture() != PawnPosture.Standing;
@@ -213,30 +219,57 @@ namespace AnimatedEntities.Revenant
                 me.heldYaw = yaw;
             }
             me.carried = carrier != null;
+            if (me.limp.doll != null && limp && carrier == null)
+            {
+                yaw = me.limp.doll.yaw;
+            }
             me.yaw = platform == null ? yaw : (float?)null;       // a body lies as it fell
             if (first)
             {
+                me.limp.Update(pawn, loc, yaw, size, limp && platform == null, fresh, me.carried, me.build.mirrored, (standing, going) => nearPose.GoLimp(standing ? Stands(pawn.thingIDNumber) : me.state, me.build, going), dying != null ? dying.map : null);
+                me.state.doll = me.limp.doll;
+                me.state.limp = me.limp.shows;
                 Advance(me, pawn, busy, yaw, phase, gait, limp, dead, dormant, platform != null, flash, fresh);
                 me.frame = frame;
             }
 
             Vector3 position = new Vector3(loc.x, lift, loc.z);
             Matrix4x4 place = Matrix4x4.Translate(position) * Matrix4x4.Rotate(Quaternion.AngleAxis(yaw, Vector3.up)) * Matrix4x4.Scale(new Vector3(size, size, size));
-            ctx?.NoteSelectionBox(position, yaw, platform != null ? lift : 0f, new Vector3(-Motion.HalfWidth, 0f, limp ? -Mathf.Max(0.8f, Motion.HalfDeep) : -Motion.HalfDeep) * size, new Vector3(Motion.HalfWidth, limp ? 0.6f : Motion.Tall, limp ? Mathf.Max(0.8f, Motion.HalfDeep) : Motion.HalfDeep) * size);
+            Vector3 lies = me.limp.Lies(place, position, me.build.mirrored);
+            ctx?.NoteSelectionBox(lies, yaw, platform != null ? lift : 0f, new Vector3(-Motion.HalfWidth, 0f, limp ? -Mathf.Max(0.8f, Motion.HalfDeep) : -Motion.HalfDeep) * size, new Vector3(Motion.HalfWidth, limp ? 0.6f : Motion.Tall, limp ? Mathf.Max(0.8f, Motion.HalfDeep) : Motion.HalfDeep) * size);
+            if (dying != null)
+            {
+                Vector3 low, high;
+                nearPose.Pose(me.state, me.build);
+                nearPose.Trunk(out low, out high);
+                if (me.build.mirrored)
+                {
+                    low.x = -low.x;
+                    high.x = -high.x;
+                }
+                Vector3 went = Dying.Spine(dying, place.MultiplyPoint3x4(low), place.MultiplyPoint3x4(high), lift);
+                me.went = Quaternion.AngleAxis(-yaw, Vector3.up) * went / size;
+                lies = dying.lies;
+            }
             if (Api.FigureVisible(new Bounds(new Vector3(0f, 0.9f, 0f), new Vector3(4f, 3.4f, 4f)), place))
             {
                 float pixels = PixelsPerCell(position);
                 if (first)
                 {
                     Choose(me, pixels);
-                    Injuries(me, pawn, frame, fresh);
+                    if (dying == null || !me.was)
+                    {
+                        Injuries(me, pawn, frame, fresh);
+                    }
                 }
                 Body body = me.detailed ? me.near : me.far;
                 FigureModel model = me.detailed ? near : far;
                 Color tint = TintOf(pawn);
                 Make(body, model, me, tint);
                 Pose(body, model, me.detailed ? nearPose : farPose, me, pawn.thingIDNumber, me.detailed);
-                Api.SubmitFigureMesh(body.solid, body.textured ? SkinFor(tint) : plain, place, null, FigureMeshFlags.LightPass | FigureMeshFlags.NoCull, 0, flash);
+                // (Textured and lit smoothly, IsoRim's material leaves the corners' own colours out: the whole of it darkens then.)
+                Color wet = dying != null && body.textured && body.smooth ? tint * Melt.Dark(dying.Done) : tint;
+                Api.SubmitFigureMesh(body.solid, body.textured ? SkinFor(wet) : plain, place, null, FigureMeshFlags.LightPass | FigureMeshFlags.NoCull, 0, flash);
                 if (outline != null && (me.detailed || pixels > 24f))
                 {
                     Api.SubmitFigureMesh(body.line, outline, place, null, FigureMeshFlags.Outline | FigureMeshFlags.NoCull, 0, 0f);
@@ -247,7 +280,8 @@ namespace AnimatedEntities.Revenant
                 }
                 if (lift <= 0f && (ctx == null || !ctx.Measuring))
                 {
-                    GroundShadows.Blob(position, yaw, (limp ? 0.50f : 0.40f) * Motion.Shadow * size, (limp && Motion.Topples ? 0.80f : 0.38f) * Motion.Shadow * size);
+                    float left = dying != null ? 1f - 0.75f * dying.Done : 1f;
+                    GroundShadows.Blob(lies, yaw, (limp ? 0.50f : 0.40f) * Motion.Shadow * size * left, (limp && Motion.Topples ? 0.80f : 0.38f) * Motion.Shadow * size * left);
                 }
             }
             Sweep(frame);
@@ -410,13 +444,32 @@ namespace AnimatedEntities.Revenant
         // Fallen, and come to rest.
         private static bool Still(One me)
         {
+            if (me.limp.doll != null)
+            {
+                return me.limp.Asleep;
+            }
             return me.state.kneel >= 1f && (!Motion.Topples || me.state.pitch >= 87f && me.spin == 0f);
+        }
+
+        // How one just standing there is, for a doll of one that went down unseen.
+        private static State Stands(int seed)
+        {
+            State s = State.New();
+            s.seed = seed;
+            return s;
         }
 
         // Going down: its knees give, then it falls on its face, faster and faster, and it bounces once.
         private static void Fall(One me, ref State s, bool limp, float dt, bool fresh)
         {
             const float Flat = 88f;
+            if (s.doll != null && limp)
+            {
+                s.kneel = 1f;           // (from there it gets up, if it does)
+                s.pitch = Motion.Topples ? Flat : 0f;
+                me.spin = 0f;
+                return;
+            }
             if (!Motion.Topples)
             {
                 s.pitch = 0f;
@@ -742,6 +795,8 @@ namespace AnimatedEntities.Revenant
             b.solid = new Mesh { name = "Revenant" };
             b.solid.SetVertices(b.at);
             b.solid.SetNormals(b.normal);
+            b.colours = colours.ToArray();
+            b.melting = null;
             b.solid.SetColors(colours);
             b.solid.SetUVs(0, uv);
             b.solid.SetUVs(1, tags);
@@ -780,11 +835,12 @@ namespace AnimatedEntities.Revenant
             {
                 return;                                   // done, or the game is paused
             }
-            if (me.state.live <= 0f && (me.state.hang <= 0f || me.state.hang >= 1f) && Still(me) && b.age > 0.5f && b.age < 30f)
+            float melted = me.dying != null ? me.dying.Done : 0f;
+            if (melted <= 0f && me.state.live <= 0f && (me.state.hang <= 0f || me.state.hang >= 1f) && Still(me) && b.age > 0.5f && b.age < 30f)
             {
                 return;                                   // a corpse: nothing moves
             }
-            if (b.age < 0.5f && frame - b.posedFrame < 8)
+            if (melted <= 0f && b.age < 0.5f && frame - b.posedFrame < 8)
             {
                 int every = close ? (crowd > 14 ? 2 : 1) : crowd > 45 ? 4 : crowd > 20 ? 3 : 2;
                 bool asleep = Still(me);
@@ -797,6 +853,20 @@ namespace AnimatedEntities.Revenant
             me.mark = me.build.mirrored ? new Vector3(-pose.mark.x, pose.mark.y, pose.mark.z) : pose.mark;
             Vector3[] shell = close ? nearShell : farShell;
             model.Skin(pose.bones, Api.OutlineWidth * (close ? 0.6f : 0.9f), b.from, b.extra, b.at, b.normal, shell, me.build.mirrored);
+            if (melted > 0f)
+            {
+                Vector3 low, high;
+                pose.Trunk(out low, out high);
+                if (me.build.mirrored)
+                {
+                    low.x = -low.x;
+                    high.x = -high.x;
+                }
+                b.melting = b.melting ?? new Color32[b.colours.Length];
+                System.Array.Copy(b.colours, b.melting, b.colours.Length);
+                Melt.Apply(melted, model.rest, model.rest.Length, b.extra, b.at, b.normal, shell, b.melting, low, high, me.went, me.state.time);
+                b.solid.SetColors(b.melting);
+            }
             b.solid.SetVertices(b.at);
             b.solid.SetNormals(b.normal);
             b.line.SetVertices(shell);
